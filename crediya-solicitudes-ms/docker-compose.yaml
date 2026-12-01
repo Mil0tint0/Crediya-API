@@ -1,0 +1,23 @@
+services:
+  postgres-solicitudes:
+      image: postgres:15-alpine
+      container_name: crediya-solicitudes-db
+      restart: unless-stopped
+      environment:
+        POSTGRES_DB: crediya_solicitudes
+        POSTGRES_USER: crediya_user
+        POSTGRES_PASSWORD: crediya_pass_2025
+      ports:
+        - "5433:5432" # <-- Puerto 5433 en tu PC, 5432 dentro del contenedor
+      volumes:
+        - postgres_solicitudes_data:/var/lib/postgresql/data
+      networks:
+        - crediya-solicitudes-network
+
+volumes:
+    postgres_solicitudes_data:
+      driver: local
+
+networks:
+    crediya-solicitudes-network:
+      driver: bridge
