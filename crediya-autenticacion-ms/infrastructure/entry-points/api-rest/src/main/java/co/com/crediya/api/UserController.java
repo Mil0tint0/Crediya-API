@@ -34,7 +34,8 @@ public class UserController {
                 .direccion(request.getDireccion())
                 .telefono(request.getTelefono())
                 .correoElectronico(request.getCorreoElectronico()) // Jackson ya lo mapeó desde "correo_electronico"
-                .salarioBase(request.getSalarioBase()) // Jackson ya lo mapeó desde "salario_base"
+                .salarioBase(request.getSalarioBase())
+                .password(request.getPassword())// Jackson ya lo mapeó desde "salario_base"
                 .build();
 
         User registrado = registerUseCase.register(user);

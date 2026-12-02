@@ -2,6 +2,7 @@ package co.com.crediya.usecase.register;
 
 import co.com.crediya.model.exceptions.BusinessException;
 import co.com.crediya.model.exceptions.UserAlreadyExistsException;
+import co.com.crediya.model.security.PasswordGateway;
 import co.com.crediya.model.user.User;
 import co.com.crediya.model.user.gateways.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -12,6 +13,7 @@ import java.math.BigDecimal;
 public class RegisterUseCase {
 
     private final UserRepository userRepository;
+    private final PasswordGateway passwordGateway; // <-- NUEVA DEPENDENCIA
 
     public User register(User user) {
         validarCamposObligatorios(user);
@@ -23,15 +25,16 @@ public class RegisterUseCase {
                     "El correo electrónico ya se encuentra registrado: " + user.getCorreoElectronico());
         }
 
+        // ENCRIPTAMOS LA CONTRASEÑA ANTES DE GUARDAR
+        user.setPassword(passwordGateway.encode(user.getPassword()));
+
         return userRepository.save(user);
     }
 
     private void validarCamposObligatorios(User user) {
-        // Cambia getNombres() por getNombre()
         if (user.getNombre() == null || user.getNombre().isBlank())
             throw new BusinessException("El campo 'nombre' es obligatorio.");
 
-        // Cambia getApellidos() por getApellido()
         if (user.getApellido() == null || user.getApellido().isBlank())
             throw new BusinessException("El campo 'apellido' es obligatorio.");
 
@@ -40,6 +43,9 @@ public class RegisterUseCase {
 
         if (user.getSalarioBase() == null)
             throw new BusinessException("El campo 'salario_base' es obligatorio.");
+
+        if (user.getPassword() == null || user.getPassword().isBlank())
+            throw new BusinessException("El campo 'password' es obligatorio.");
     }
 
     private void validarFormatoCorreo(String correo) {
