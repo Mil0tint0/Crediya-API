@@ -6,4 +6,5 @@ dependencies {
 
     runtimeOnly 'com.h2database:h2' // TODO: remove this to use real database
     testImplementation 'org.reactivecommons.utils:object-mapper:0.1.0'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
 }

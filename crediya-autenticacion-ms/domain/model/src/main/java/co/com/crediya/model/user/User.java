@@ -5,7 +5,6 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -15,6 +14,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Builder(toBuilder = true)
 public class User {
+    private Long idUsuario;
     private String nombre;
     private String apellido;
     private LocalDate fechaNacimiento;
@@ -22,4 +22,6 @@ public class User {
     private String telefono;
     private String correoElectronico;
     private BigDecimal salarioBase;
+    private String password;
+    private String roleNombre;
 }

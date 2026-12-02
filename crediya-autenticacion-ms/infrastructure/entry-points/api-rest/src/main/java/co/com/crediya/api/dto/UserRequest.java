@@ -22,4 +22,5 @@ public class UserRequest {
     private LocalDate fechaNacimiento;
     private String correoElectronico;
     private BigDecimal salarioBase;
+    private String password;
 }
